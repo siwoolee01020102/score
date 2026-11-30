@@ -3,106 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PUBG 스코어보드</title>
+  <title>PUBG 스코어보드 (방송 송출용)</title>
   <style>
     /* 색상 및 테마 변수 */
     :root {
-      --bg-main: #07090f;
-      --card-bg: rgba(18, 22, 31, 0.85);
-      --card-border: rgba(255, 255, 255, 0.06);
-      --text-main: #f1f5f9;
-      --text-muted: #64748b;
+      --bg-overlay: rgba(10, 12, 16, 0.92); /* 중계 화면에 얹기 좋은 짙은 반투명 */
+      --card-border: rgba(250, 204, 21, 0.3); /* 배그 옐로우 톤 테두리 */
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
       --pubg-yellow: #facc15;
-      --pubg-yellow-hover: #eab308;
       
       --gold: #ffd700;
-      --silver: #c0c0c0;
+      --silver: #e2e8f0;
       --bronze: #cd7f32;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* 방송 송출 시 배경 (OBS 등에서 크로마키를 쓰거나 그대로 덮기 용이함) */
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #07090f;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.1) 0%, transparent 50%),
-        linear-gradient(to bottom, #0f131f 0%, #07090f 100%);
+      background: #000000; 
       color: var(--text-main);
       min-height: 100vh;
-      padding: 40px 16px;
+      padding: 40px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
     }
 
+    /* 전광판용 스케일업된 컨테이너 */
     .container {
       width: 100%;
-      max-width: 800px;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+      max-width: 960px; /* 중계 화면 비율에 맞게 너비 확장 */
+      background: var(--bg-overlay);
+      border: 2px solid var(--card-border);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 20px rgba(250, 204, 21, 0.1);
       overflow: hidden;
     }
 
     /* 헤더 영역 */
     .header {
-      padding: 28px 32px;
+      padding: 30px 40px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+      align-items: flex-end;
+      border-bottom: 3px solid var(--pubg-yellow);
+      background: linear-gradient(180deg, rgba(250,204,21,0.1) 0%, transparent 100%);
     }
 
     .header-title h1 {
-      font-size: 1.7rem;
+      font-size: 2.2rem;
       font-weight: 900;
       font-style: italic;
-      letter-spacing: 0.05em;
-      background: linear-gradient(to right, #fff, var(--pubg-yellow));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+      color: var(--pubg-yellow);
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
     }
 
     .header-title span {
-      font-size: 0.85rem;
+      font-size: 1rem;
       color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .btn-refresh {
-      background: var(--pubg-yellow);
-      color: #000;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 20px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 15px rgba(250, 204, 21, 0.25);
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .btn-refresh:hover {
-      background: var(--pubg-yellow-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
-    }
-    
-    .btn-refresh:disabled {
-      background: #334155;
-      color: #94a3b8;
-      box-shadow: none;
-      transform: none;
-      cursor: not-allowed;
+      font-weight: 600;
     }
 
     /* 테이블 영역 */
@@ -112,87 +76,86 @@
     }
 
     thead th {
-      font-size: 0.8rem;
+      font-size: 1.1rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
       color: var(--text-muted);
-      padding: 16px 24px;
+      padding: 20px 30px;
       text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.6);
     }
 
     thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    thead th.center, tbody td.center { text-align: center; width: 100px; }
+    thead th.center, tbody td.center { text-align: center; width: 120px; }
 
     tbody td {
-      padding: 18px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-      font-size: 1.05rem;
+      padding: 22px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 1.4rem; /* 가독성을 위해 폰트 대폭 확대 */
       vertical-align: middle;
-      transition: background 0.2s ease;
     }
 
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
+    /* 번갈아가며 배경색을 다르게 주어 가독성 향상 (Zebra stripe) */
+    tbody tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
 
-    /* 랭크 뱃지 디자인 */
+    /* 랭크 뱃지 디자인 - 더 크고 강렬하게 */
     .rank-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
       font-weight: 900;
-      font-size: 1rem;
-      background: rgba(255, 255, 255, 0.05);
+      font-size: 1.4rem;
+      background: rgba(255, 255, 255, 0.1);
       color: var(--text-muted);
-      transform: skewX(-10deg);
+      transform: skewX(-12deg);
     }
     
-    .rank-badge span { transform: skewX(10deg); } /* 숫자만 똑바로 세우기 */
+    .rank-badge span { transform: skewX(12deg); }
 
-    /* 1, 2, 3위 특별 효과 */
+    /* 1, 2, 3위 특별 효과 극대화 */
     .rank-1 { 
-      background: rgba(255, 215, 0, 0.15); 
+      background: rgba(255, 215, 0, 0.2); 
       color: var(--gold); 
-      border: 1px solid rgba(255, 215, 0, 0.4); 
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); 
+      border: 2px solid rgba(255, 215, 0, 0.8); 
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); 
     }
     .rank-2 { 
-      background: rgba(192, 192, 192, 0.15); 
+      background: rgba(226, 232, 240, 0.15); 
       color: var(--silver); 
-      border: 1px solid rgba(192, 192, 192, 0.4); 
-      box-shadow: 0 0 20px rgba(192, 192, 192, 0.1); 
+      border: 2px solid rgba(226, 232, 240, 0.6); 
     }
     .rank-3 { 
       background: rgba(205, 127, 50, 0.15); 
       color: var(--bronze); 
-      border: 1px solid rgba(205, 127, 50, 0.4); 
-      box-shadow: 0 0 20px rgba(205, 127, 50, 0.1); 
+      border: 2px solid rgba(205, 127, 50, 0.6); 
     }
 
-    .team-name { font-weight: 700; letter-spacing: 0.03em; }
-    .pts-val { font-weight: 900; color: var(--pubg-yellow); font-size: 1.2rem; }
-    .kills-val { font-weight: 600; color: #cbd5e1; }
+    .team-name { font-weight: 800; letter-spacing: 0.05em; font-size: 1.6rem; }
+    .pts-val { font-weight: 900; color: var(--pubg-yellow); font-size: 1.8rem; }
+    .kills-val { font-weight: 700; color: #ffffff; font-size: 1.6rem; }
 
     /* 로딩 및 상태 메시지 */
     .status {
-      padding: 80px 20px;
+      padding: 100px 20px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.3rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
     .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid rgba(255,255,255,0.05);
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255,255,255,0.05);
       border-top-color: var(--pubg-yellow);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -201,7 +164,7 @@
     /* 애니메이션 */
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes slideUpFade { 
-      0% { opacity: 0; transform: translateY(15px); } 
+      0% { opacity: 0; transform: translateY(20px); } 
       100% { opacity: 1; transform: translateY(0); } 
     }
 
@@ -216,14 +179,9 @@
     <div class="header">
       <div class="header-title">
         <h1>PUBG LEADERBOARD</h1>
-        <span id="updatedAt">데이터를 기다리는 중...</span>
+        <span id="updatedAt">데이터 동기화 대기 중...</span>
       </div>
-      <button id="refreshBtn" class="btn-refresh" onclick="loadBoard()">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-        </svg>
-        REFRESH
-      </button>
+      <!-- 리프레시 버튼 삭제됨 -->
     </div>
 
     <div id="content">
@@ -235,29 +193,17 @@
   </div>
 
   <script>
-    // ▼ 배포한 구글 앱스스크립트(Web App) URL을 아래에 정확히 붙여넣으세요 ▼
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0KRh7-csEBJ6kwhF9Jrcrw1-p59cBwdxPffTfa41U2tJXMFWMPtLoxgLlysZrjxiH/exec';
 
     async function loadBoard() {
       const content = document.getElementById('content');
       const updatedAt = document.getElementById('updatedAt');
-      const refreshBtn = document.getElementById('refreshBtn');
       
-      // 로딩 상태 UI 적용
-      refreshBtn.disabled = true;
-      content.innerHTML = `
-        <div class="status">
-          <div class="spinner"></div>
-          <span>전장 데이터를 동기화하고 있습니다...</span>
-        </div>`;
-      updatedAt.textContent = '동기화 중...';
-
       try {
         const response = await fetch(SCRIPT_URL);
         
         if (!response.ok) throw new Error('서버 응답 오류가 발생했습니다.');
 
-        // 새로 변경된 앱스스크립트 포맷({ ok: true, data: [...] }) 처리
         const result = await response.json();
         
         if (result.ok && result.data) {
@@ -267,14 +213,8 @@
         }
         
       } catch (err) {
-        content.innerHTML = `
-          <div class="status" style="color: #ef4444;">
-            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-            <span>불러오기 실패: ${err.message}</span>
-          </div>`;
-        updatedAt.textContent = '동기화 실패';
-      } finally {
-        refreshBtn.disabled = false; // 버튼 다시 활성화
+        // 송출 화면이므로 에러 발생 시 기존 화면을 완전히 가리지 않고 조그맣게 상태만 표시
+        updatedAt.textContent = `동기화 실패 (${new Date().toLocaleTimeString('ko-KR')})`;
       }
     }
 
@@ -305,7 +245,7 @@
       rows.forEach((row, index) => {
         const rNum = Number(row.rank);
         const badgeClass = rNum === 1 ? 'rank-1' : rNum === 2 ? 'rank-2' : rNum === 3 ? 'rank-3' : '';
-        // 각 행마다 0.05초씩 딜레이를 주어 순차적으로 나타나는 효과 적용
+        // 각 행마다 0.05초씩 딜레이
         const animDelay = (index * 0.05).toFixed(2);
 
         html += `
@@ -332,13 +272,11 @@
         .replace(/"/g, '&quot;');
     }
 
-    // 페이지 접속 시 자동으로 데이터 불러오기 시작
+    // 페이지 접속 시 1회 실행 후 30초마다 자동 새로고침
     document.addEventListener('DOMContentLoaded', () => {
-  loadBoard(); // 처음 접속 시 1회 실행
-  
-  // 30초(30000 밀리초)마다 자동으로 loadBoard 함수 반복 실행
-  setInterval(loadBoard, 30000); 
-});
+      loadBoard();
+      setInterval(loadBoard, 3000); 
+    });
   </script>
 </body>
 </html>
