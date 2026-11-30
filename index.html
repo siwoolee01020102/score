@@ -333,7 +333,12 @@
     }
 
     // 페이지 접속 시 자동으로 데이터 불러오기 시작
-    document.addEventListener('DOMContentLoaded', loadBoard);
+    document.addEventListener('DOMContentLoaded', () => {
+  loadBoard(); // 처음 접속 시 1회 실행
+  
+  // 30초(30000 밀리초)마다 자동으로 loadBoard 함수 반복 실행
+  setInterval(loadBoard, 30000); 
+});
   </script>
 </body>
 </html>
