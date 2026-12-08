@@ -675,21 +675,23 @@
         countCell.textContent = item.count;
 
 
-        // 일정1 ~ 일정6
+        // 실제 일정 개수에 따라 행 자동 생성
 
-        for (let i = 0; i < 6; i++) {
+const validSchedules = item.schedules.filter(Boolean);
 
-          const scheduleCell = createRow(
-            tbody,
-            "일정" + (i + 1)
-          );
+validSchedules.forEach(function(schedule, i) {
 
-          createScheduleCell(
-            scheduleCell,
-            item.schedules[i]
-          );
+  const scheduleCell = createRow(
+    tbody,
+    "일정" + (i + 1)
+  );
 
-        }
+  createScheduleCell(
+    scheduleCell,
+    schedule
+  );
+
+});
 
 
         wrapper.appendChild(table);
@@ -731,9 +733,9 @@
       <input
         id="studentId"
         type="text"
-        placeholder="*동명이인은 이름 뒤 (학년) 입력"
+        placeholder="이름"
         autocomplete="off"
-        aria-label="학생 이름"
+        aria-label="이름"
       >
 
       <button type="submit">
