@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>체대</title>
+
+  <style>
+    @font-face {
+      font-family: 'Presentation';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-5Medium.woff2')
+           format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      font-family: 'Presentation', Arial, sans-serif;
+
+      background: radial-gradient(
+        rgba(255, 254, 234, 1) 0%,
+        rgba(255, 254, 234, 1) 35%,
+        #d2e3d7 100%
+      );
+
+      background-attachment: fixed;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ==================== 박스 배치 ==================== */
+
+    .weather-container {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 20px;
+
+      width: 90%;
+      max-width: 560px;
+    }
+
+    /* ==================== 공통 박스 디자인 ==================== */
+
+    .weather-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      aspect-ratio: 1 / 1;
+
+      padding: 24px 16px;
+      border-radius: 28px;
+
+      border: 1px solid rgba(255, 255, 255, 0.8);
+
+      text-decoration: none;
+
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .weather-card:hover {
+      transform: translateY(-5px) scale(1.025);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.10);
+    }
+
+    .weather-card:active {
+      transform: scale(0.96);
+    }
+
+    /* ==================== 우천 ==================== */
+
+    .rain {
+      background: linear-gradient(
+        155deg,
+        #e9f0f8,
+        #b6c9df
+      );
+
+      color: #344e70;
+    }
+
+    /* ==================== 맑음 ==================== */
+
+    .sunny {
+      background: linear-gradient(
+        155deg,
+        #fff9e9,
+        #f1dfac
+      );
+
+      color: #826323;
+    }
+
+    /* ==================== 날씨 아이콘 ==================== */
+
+    .weather-icon {
+      width: 72%;
+      max-width: 150px;
+      height: auto;
+
+      margin-bottom: 12px;
+    }
+
+    .weather-title {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -1px;
+    }
+
+    .arrow {
+      width: 22px;
+      height: 22px;
+      margin-top: 12px;
+      opacity: 0.65;
+    }
+
+    /* ==================== 모바일 ==================== */
+
+    @media (max-width: 600px) {
+      .weather-container {
+        gap: 14px;
+        width: 88%;
+      }
+
+      .weather-card {
+        border-radius: 24px;
+        padding: 14px 10px;
+      }
+
+      .weather-title {
+        font-size: 24px;
+      }
+
+      .weather-icon {
+        margin-bottom: 8px;
+      }
+
+      .arrow {
+        width: 18px;
+        height: 18px;
+        margin-top: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .weather-card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="weather-container">
+
+    <!-- ==================== 우천 ==================== -->
+
+    <a href="index1.html"
+       class="weather-card rain"
+       aria-label="우천 시 경기 일정">
+
+      <svg class="weather-icon"
+           viewBox="0 0 160 130"
+           aria-hidden="true">
+
+        <!-- 구름 -->
+        <path
+          d="M39 74
+             C16 74 17 43 40 42
+             C42 17 77 12 89 35
+             C111 23 132 40 129 58
+             C145 69 130 83 114 83
+             H40 Z"
+          fill="#ffffff"
+        />
+
+        <!-- 빗방울 -->
+        <g stroke="#638dbb"
+           stroke-width="4"
+           stroke-linecap="round">
+
+          <path d="M43 94 l-6 12"/>
+          <path d="M66 94 l-6 12"/>
+          <path d="M89 94 l-6 12"/>
+          <path d="M112 94 l-6 12"/>
+
+        </g>
+
+      </svg>
+
+      <span class="weather-title">우천</span>
+
+      <svg class="arrow"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+
+        <path d="M5 12h14"/>
+        <path d="m13 6 6 6-6 6"/>
+
+      </svg>
+
+    </a>
+
+    <!-- ==================== 맑음 ==================== -->
+
+    <a href="index2.html"
+       class="weather-card sunny"
+       aria-label="맑은 날 경기 일정">
+
+      <svg class="weather-icon"
+           viewBox="0 0 160 130"
+           aria-hidden="true">
+
+        <!-- 햇빛 -->
+        <circle
+          cx="80"
+          cy="63"
+          r="44"
+          fill="#f7d775"
+          opacity="0.18"
+        />
+
+        <!-- 햇살 -->
+        <g stroke="#dfb54f"
+           stroke-width="5"
+           stroke-linecap="round">
+
+          <path d="M80 13v11"/>
+          <path d="M80 102v11"/>
+
+          <path d="M30 63h11"/>
+          <path d="M119 63h11"/>
+
+          <path d="M45 28l8 8"/>
+          <path d="M107 90l8 8"/>
+
+          <path d="M45 98l8-8"/>
+          <path d="M107 36l8-8"/>
+
+        </g>
+
+        <!-- 태양 -->
+        <circle
+          cx="80"
+          cy="63"
+          r="29"
+          fill="#f3c75e"
+        />
+
+        <circle
+          cx="74"
+          cy="57"
+          r="21"
+          fill="#ffdc82"
+          opacity="0.6"
+        />
+
+      </svg>
+
+      <span class="weather-title">맑음</span>
+
+      <svg class="arrow"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+
+        <path d="M5 12h14"/>
+        <path d="m13 6 6 6-6 6"/>
+
+      </svg>
+
+    </a>
+
+  </div>
+
+</body>
+</html>
