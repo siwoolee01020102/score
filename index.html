@@ -1,282 +1,751 @@
+
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PUBG 스코어보드 (방송 송출용)</title>
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta property="og:image"
+        content="https://ifh.cc/g/9kntQj.jpg">
+
+  <title>체대</title>
+
   <style>
-    /* 색상 및 테마 변수 */
-    :root {
-      --bg-overlay: rgba(10, 12, 16, 0.92); /* 중계 화면에 얹기 좋은 짙은 반투명 */
-      --card-border: rgba(250, 204, 21, 0.3); /* 배그 옐로우 톤 테두리 */
-      --text-main: #ffffff;
-      --text-muted: #94a3b8;
-      --pubg-yellow: #facc15;
-      
-      --gold: #ffd700;
-      --silver: #e2e8f0;
-      --bronze: #cd7f32;
+
+    /* ==================== 폰트 ==================== */
+
+    @font-face {
+      font-family: 'Presentation';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-5Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @font-face {
+      font-family: 'PresentationT';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
 
-    /* 방송 송출 시 배경 (OBS 등에서 크로마키를 쓰거나 그대로 덮기 용이함) */
+
+    /* ==================== 기본 화면 ==================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #000000; 
-      color: var(--text-main);
+      margin: 0;
       min-height: 100vh;
-      padding: 40px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+
+      font-family: 'PresentationT', Arial, sans-serif;
+      text-align: center;
+
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      background: radial-gradient(
+        rgba(255,254,234,1) 0%,
+        rgba(255,254,234,1) 35%,
+        #d2e3d7 100%
+      );
+
+      background-attachment: fixed;
     }
 
-    /* 전광판용 스케일업된 컨테이너 */
-    .container {
+
+    /* ==================== 상단 로고 ==================== */
+
+    .topper {
+      position: relative;
       width: 100%;
-      max-width: 960px; /* 중계 화면 비율에 맞게 너비 확장 */
-      background: var(--bg-overlay);
-      border: 2px solid var(--card-border);
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 20px rgba(250, 204, 21, 0.1);
+      padding: 10px 0;
+      z-index: 10;
+    }
+
+    .topper img {
+      display: block;
+
+      width: 57vh;
+      max-width: 90vw;
+      max-height: 27vh;
+
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+
+    /* ==================== 조회 영역 ==================== */
+
+    .midder {
+      position: relative;
+      width: 100%;
+
+      margin-top: 6vh;
+      padding: 10px 0 30px;
+
+      z-index: 10;
+    }
+
+
+    /* ==================== 검색창 ==================== */
+
+    .input-combo {
+      display: flex;
+      align-items: stretch;
+
+      width: min(40vh, 90vw);
+      margin: 0 auto;
+
+      background: #fff;
+      border-radius: 15px;
       overflow: hidden;
+
+      box-shadow: 0 0 10vw #d9d9d9;
+      transition: box-shadow .2s;
     }
 
-    /* 헤더 영역 */
-    .header {
-      padding: 30px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 3px solid var(--pubg-yellow);
-      background: linear-gradient(180deg, rgba(250,204,21,0.1) 0%, transparent 100%);
+    .input-combo:focus-within {
+      box-shadow:
+        0 6px 18px rgba(1,88,113,.18),
+        0 0 80vw #b4b4b4;
     }
 
-    .header-title h1 {
-      font-size: 2.2rem;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.08em;
-      color: var(--pubg-yellow);
-      margin-bottom: 8px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    .input-combo input {
+      flex: 1;
+      min-width: 0;
+
+      padding: 14px 16px;
+
+      border: none;
+      outline: none;
+      background: transparent;
+
+      font-family: 'PresentationT', sans-serif;
+      font-size: max(16px, 2.3vh);
     }
 
-    .header-title span {
-      font-size: 1rem;
-      color: var(--text-muted);
-      font-weight: 600;
+    .input-combo button {
+      padding: 15px 20px;
+
+      border: none;
+      background: #015871;
+      color: #fff;
+
+      font-family: 'PresentationT', sans-serif;
+      font-size: 3.2vh;
+
+      cursor: pointer;
+      transition: background .15s;
     }
 
-    /* 테이블 영역 */
-    table {
+    .input-combo button:hover {
+      background: #05728f;
+    }
+
+
+    /* ==================== 조회 결과 ==================== */
+
+    #output {
+      width: 92vw;
+      max-width: 650px;
+
+      margin: 4vh auto 0;
+
+      font-size: 15px;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .error-message {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #666;
+    }
+
+
+    /* ==================== 소속팀 ==================== */
+
+    .team-title {
+      margin: 0 0 20px;
+
+      font-family: 'Presentation', sans-serif;
+      font-size: 25px;
+      font-weight: 500;
+
+      text-align: center;
+    }
+
+    .team-gryffindor {
+      color: #8b2026;
+    }
+
+    .team-slytherin {
+      color: #245c3b;
+    }
+
+    .team-ravenclaw {
+      color: #234c83;
+    }
+
+    .team-hufflepuff {
+      color: #a47b16;
+    }
+
+
+    /* ==================== 종목별 표 ==================== */
+
+    .table-wrapper {
       width: 100%;
+      margin-bottom: 24px;
+
+      border: 1px solid #cfe1d7;
+      border-radius: 14px;
+
+      overflow: hidden;
+      background: #fff;
+
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    }
+
+    .schedule-table {
+      width: 100%;
+
       border-collapse: collapse;
+      table-layout: fixed;
+
+      background: #fff;
+      text-align: center;
     }
 
-    thead th {
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      padding: 20px 30px;
-      text-align: left;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-      background: rgba(0, 0, 0, 0.6);
+
+    /* ==================== 열 너비 ==================== */
+
+    .label-column {
+      width: 20%;
     }
 
-    thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    thead th.center, tbody td.center { text-align: center; width: 120px; }
+    .content-column {
+      width: 80%;
+    }
 
-    tbody td {
-      padding: 22px 30px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 1.4rem; /* 가독성을 위해 폰트 대폭 확대 */
+
+    /* ==================== 종목 제목 ==================== */
+
+    .sport-title {
+      padding: 17px 10px;
+
+      background: #015871;
+      color: #fff;
+
+      font-family: 'Presentation', sans-serif;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+
+    /* ==================== 왼쪽 항목 ==================== */
+
+    .row-label {
+      padding: 15px 4px;
+
+      background: #eef5f2;
+      color: #015871;
+
+      font-family: 'Presentation', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      vertical-align: middle;
+
+      border-right: 1px solid #dce5e2;
+      border-bottom: 1px solid #dce5e2;
+    }
+
+
+    /* ==================== 오른쪽 내용 ==================== */
+
+    .schedule-table td {
+      padding: 17px 10px;
+
+      font-size: 14px;
+      line-height: 1.6;
+
+      border-bottom: 1px solid #dce5e2;
+
+      overflow-wrap: anywhere;
       vertical-align: middle;
     }
 
-    /* 번갈아가며 배경색을 다르게 주어 가독성 향상 (Zebra stripe) */
-    tbody tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.02);
+    .schedule-table tr:last-child td,
+    .schedule-table tr:last-child th {
+      border-bottom: none;
     }
 
-    /* 랭크 뱃지 디자인 - 더 크고 강렬하게 */
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      font-weight: 900;
-      font-size: 1.4rem;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      transform: skewX(-12deg);
-    }
-    
-    .rank-badge span { transform: skewX(12deg); }
-
-    /* 1, 2, 3위 특별 효과 극대화 */
-    .rank-1 { 
-      background: rgba(255, 215, 0, 0.2); 
-      color: var(--gold); 
-      border: 2px solid rgba(255, 215, 0, 0.8); 
-      box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); 
-    }
-    .rank-2 { 
-      background: rgba(226, 232, 240, 0.15); 
-      color: var(--silver); 
-      border: 2px solid rgba(226, 232, 240, 0.6); 
-    }
-    .rank-3 { 
-      background: rgba(205, 127, 50, 0.15); 
-      color: var(--bronze); 
-      border: 2px solid rgba(205, 127, 50, 0.6); 
+    .count-cell {
+      font-family: 'Presentation', sans-serif;
+      font-size: 19px !important;
+      color: #015871;
     }
 
-    .team-name { font-weight: 800; letter-spacing: 0.05em; font-size: 1.6rem; }
-    .pts-val { font-weight: 900; color: var(--pubg-yellow); font-size: 1.8rem; }
-    .kills-val { font-weight: 700; color: #ffffff; font-size: 1.6rem; }
 
-    /* 로딩 및 상태 메시지 */
-    .status {
-      padding: 100px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 1.3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
+    /* ==================== 경기 세부 정보 ==================== */
+
+    .match-time {
+      display: block;
+
+      font-family: 'Presentation', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: #015871;
+
+      margin-bottom: 4px;
     }
 
-    .spinner {
-      width: 48px;
-      height: 48px;
-      border: 4px solid rgba(255,255,255,0.05);
-      border-top-color: var(--pubg-yellow);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+    .match-title {
+      display: block;
+
+      font-family: 'Presentation', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #222;
+
+      margin-bottom: 5px;
     }
 
-    /* 애니메이션 */
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes slideUpFade { 
-      0% { opacity: 0; transform: translateY(20px); } 
-      100% { opacity: 1; transform: translateY(0); } 
+    .match-info {
+      display: block;
+
+      font-size: 13px;
+      color: #666;
     }
 
-    .animate-row {
-      opacity: 0;
-      animation: slideUpFade 0.4s ease forwards;
+    .match-condition {
+      display: inline-block;
+
+      margin-top: 8px;
+      padding: 4px 9px;
+
+      font-size: 12px;
+      color: #946b20;
+
+      background: #fff3d6;
+      border-radius: 5px;
     }
+
+    .empty-schedule {
+      color: #b5b5b5;
+    }
+
+
+    /* ==================== 모바일 대응 ==================== */
+
+    @media (max-width: 600px) {
+
+      .midder {
+        margin-top: 4vh;
+      }
+
+      .input-combo {
+        width: 85vw;
+      }
+
+      .input-combo button {
+        font-size: 22px;
+      }
+
+      #output {
+        width: 92vw;
+      }
+
+      .team-title {
+        font-size: 23px;
+      }
+
+      .row-label {
+        font-size: 12px;
+      }
+
+      .match-time {
+        font-size: 17px;
+      }
+
+      .match-title {
+        font-size: 14px;
+      }
+
+      .match-info {
+        font-size: 12px;
+      }
+
+    }
+
   </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="header-title">
-        <h1>PUBG LEADERBOARD</h1>
-        <span id="updatedAt">데이터 동기화 대기 중...</span>
-      </div>
-      <!-- 리프레시 버튼 삭제됨 -->
-    </div>
 
-    <div id="content">
-      <div class="status">
-        <div class="spinner"></div>
-        <span>전장 데이터를 동기화하고 있습니다...</span>
-      </div>
-    </div>
-  </div>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0KRh7-csEBJ6kwhF9Jrcrw1-p59cBwdxPffTfa41U2tJXMFWMPtLoxgLlysZrjxiH/exec';
 
-    async function loadBoard() {
-      const content = document.getElementById('content');
-      const updatedAt = document.getElementById('updatedAt');
-      
-      try {
-        const response = await fetch(SCRIPT_URL);
-        
-        if (!response.ok) throw new Error('서버 응답 오류가 발생했습니다.');
+    /* ==================== 팀별 색상 설정 ==================== */
 
-        const result = await response.json();
-        
-        if (result.ok && result.data) {
-          renderTable(result.data);
-        } else {
-          throw new Error('데이터 형식이 올바르지 않습니다.');
-        }
-        
-      } catch (err) {
-        // 송출 화면이므로 에러 발생 시 기존 화면을 완전히 가리지 않고 조그맣게 상태만 표시
-        updatedAt.textContent = `동기화 실패 (${new Date().toLocaleTimeString('ko-KR')})`;
+    const teamClasses = {
+
+      "그리핀도르": "team-gryffindor",
+      "슬리데린": "team-slytherin",
+      "래번클로": "team-ravenclaw",
+      "후플푸프": "team-hufflepuff"
+
+    };
+
+
+    /* ==================== 학생별 경기 데이터 ==================== */
+
+    const messages = {
+
+      "경민지": {
+
+        team: "그리핀도르",
+
+        sports: [
+
+          {
+            sport: "피구(여)",
+            count: "2(0)",
+
+            schedules: [
+
+              {
+                time: "09:30–09:46",
+                title: "피구(여) 준결승 1",
+                opponent: "슬리데린",
+                location: "운동장",
+                condition: ""
+              },
+
+              {
+                time: "10:14–10:30",
+                title: "피구(여) 3위전",
+                opponent: "준결승 2 패자",
+                location: "운동장",
+                condition: "준결승 패배 시"
+              },
+
+              {
+                time: "10:34–10:50",
+                title: "피구(여) 결승",
+                opponent: "준결승 2 승자",
+                location: "운동장",
+                condition: "준결승 승리 시"
+              },
+
+              null,
+              null,
+              null
+
+            ]
+          }
+
+        ]
+
       }
+
+    };
+
+
+    /* ==================== 경기 정보 생성 ==================== */
+
+    function createScheduleCell(td, schedule) {
+
+      if (!schedule) {
+
+        td.textContent = "-";
+        td.classList.add("empty-schedule");
+
+        return;
+
+      }
+
+
+      // 경기 시간
+
+      const time = document.createElement("span");
+
+      time.className = "match-time";
+      time.textContent = schedule.time || "";
+
+      td.appendChild(time);
+
+
+      // 경기 이름
+
+      const title = document.createElement("span");
+
+      title.className = "match-title";
+      title.textContent = schedule.title || "";
+
+      td.appendChild(title);
+
+
+      // 상대 팀 및 경기 장소
+
+      const info = document.createElement("span");
+
+      info.className = "match-info";
+
+      info.textContent = [
+        schedule.opponent,
+        schedule.location
+      ].filter(Boolean).join(" | ");
+
+      td.appendChild(info);
+
+
+      // 경기 참가 조건
+
+      if (schedule.condition) {
+
+        const condition = document.createElement("span");
+
+        condition.className = "match-condition";
+        condition.textContent = schedule.condition;
+
+        td.appendChild(condition);
+
+      }
+
     }
 
-    function renderTable(rows) {
-      const content = document.getElementById('content');
-      const updatedAt = document.getElementById('updatedAt');
-      const now = new Date();
-      updatedAt.textContent = `최근 업데이트: ${now.toLocaleTimeString('ko-KR')}`;
 
-      if (!rows || rows.length === 0) {
-        content.innerHTML = '<div class="status">표시할 팀 데이터가 없습니다.</div>';
+    /* ==================== 표의 행 생성 ==================== */
+
+    function createRow(table, label) {
+
+      const row = table.insertRow();
+
+      const th = document.createElement("th");
+
+      th.className = "row-label";
+      th.scope = "row";
+      th.textContent = label;
+
+      row.appendChild(th);
+
+      const td = row.insertCell();
+
+      return td;
+
+    }
+
+
+    /* ==================== 조회 함수 ==================== */
+
+    function showMessage(event) {
+
+      event.preventDefault();
+
+      const id = document
+        .getElementById("studentId")
+        .value
+        .trim();
+
+      const output = document.getElementById("output");
+
+      output.replaceChildren();
+
+
+      // 이름 미입력
+
+      if (!id) {
+
+        const error = document.createElement("div");
+
+        error.className = "error-message";
+        error.textContent = "이름을 입력해 주세요.";
+
+        output.appendChild(error);
+
         return;
+
       }
 
-      let html = `
-        <table>
-          <thead>
-            <tr>
-              <th class="center">RANK</th>
-              <th>TEAM</th>
-              <th class="num">PTS</th>
-              <th class="num">KILLS</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
 
-      rows.forEach((row, index) => {
-        const rNum = Number(row.rank);
-        const badgeClass = rNum === 1 ? 'rank-1' : rNum === 2 ? 'rank-2' : rNum === 3 ? 'rank-3' : '';
-        // 각 행마다 0.05초씩 딜레이
-        const animDelay = (index * 0.05).toFixed(2);
+      // 등록되지 않은 학생
 
-        html += `
-          <tr class="animate-row" style="animation-delay: ${animDelay}s;">
-            <td class="center">
-              <div class="rank-badge ${badgeClass}"><span>${escapeHtml(row.rank)}</span></div>
-            </td>
-            <td class="team-name">${escapeHtml(row.team)}</td>
-            <td class="num pts-val">${row.pts}</td>
-            <td class="num kills-val">${row.kills}</td>
-          </tr>
-        `;
+      if (!Object.prototype.hasOwnProperty.call(messages, id)) {
+
+        const error = document.createElement("div");
+
+        error.className = "error-message";
+        error.textContent = "등록되지 않았습니다.";
+
+        output.appendChild(error);
+
+        return;
+
+      }
+
+
+      // 학생별 데이터 가져오기
+
+      const studentData = messages[id];
+
+
+      // 소속팀 표시
+
+      const teamTitle = document.createElement("div");
+
+      teamTitle.className = "team-title";
+      teamTitle.textContent = studentData.team;
+
+      const teamClass = teamClasses[studentData.team];
+
+      if (teamClass) {
+        teamTitle.classList.add(teamClass);
+      }
+
+      output.appendChild(teamTitle);
+
+
+      // 참가 종목별 표 생성
+
+      studentData.sports.forEach(function(item) {
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "table-wrapper";
+
+
+        const table = document.createElement("table");
+
+        table.className = "schedule-table";
+
+
+        // 열 너비 설정 (20:80)
+
+        const colgroup = document.createElement("colgroup");
+
+        const labelCol = document.createElement("col");
+        labelCol.className = "label-column";
+
+        const contentCol = document.createElement("col");
+        contentCol.className = "content-column";
+
+        colgroup.appendChild(labelCol);
+        colgroup.appendChild(contentCol);
+
+        table.appendChild(colgroup);
+
+
+        // 종목 제목
+
+        const thead = table.createTHead();
+
+        const titleRow = thead.insertRow();
+
+        const titleCell = document.createElement("th");
+
+        titleCell.colSpan = 2;
+        titleCell.className = "sport-title";
+        titleCell.textContent = item.sport;
+
+        titleRow.appendChild(titleCell);
+
+
+        const tbody = table.createTBody();
+
+
+        // 필수 경기 수
+
+        const countCell = createRow(
+          tbody,
+          "필수 경기 수\n(추가 가능 수)"
+        );
+
+        countCell.className = "count-cell";
+        countCell.textContent = item.count;
+
+
+        // 일정1 ~ 일정6
+
+        for (let i = 0; i < 6; i++) {
+
+          const scheduleCell = createRow(
+            tbody,
+            "일정" + (i + 1)
+          );
+
+          createScheduleCell(
+            scheduleCell,
+            item.schedules[i]
+          );
+
+        }
+
+
+        wrapper.appendChild(table);
+        output.appendChild(wrapper);
+
       });
 
-      html += '</tbody></table>';
-      content.innerHTML = html;
     }
 
-    function escapeHtml(value) {
-      return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // 페이지 접속 시 1회 실행 후 30초마다 자동 새로고침
-    document.addEventListener('DOMContentLoaded', () => {
-      loadBoard();
-      setInterval(loadBoard, 10000); 
-    });
   </script>
+
+</head>
+
+
+<body>
+
+  <!-- ==================== 상단 로고 ==================== -->
+
+  <div class="topper">
+
+    <img
+      src="https://ifh.cc/g/d3TSNW.png"
+      alt="체육대회 로고"
+      onerror="this.style.visibility='hidden'"
+    >
+
+  </div>
+
+
+  <!-- ==================== 조회 영역 ==================== -->
+
+  <div class="midder">
+
+    <form
+      class="input-combo"
+      onsubmit="showMessage(event)"
+    >
+
+      <input
+        id="studentId"
+        type="text"
+        placeholder="*동명이인은 이름 뒤 (학년) 입력"
+        autocomplete="off"
+        aria-label="학생 이름"
+      >
+
+      <button type="submit">
+        조회
+      </button>
+
+    </form>
+
+    <div id="output" aria-live="polite"></div>
+
+  </div>
+
 </body>
+
 </html>
